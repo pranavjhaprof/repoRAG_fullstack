@@ -64,7 +64,7 @@ def load_vectorstore(repo_name: str) -> Chroma:
     )
 
     count = vectorstore._collection.count()
-    print(f"[vector_store] Loaded '{collection}' — {count} chunks")
+    print(f"[vector_store] Loaded '{collection}' - {count} chunks")
     return vectorstore
 
 

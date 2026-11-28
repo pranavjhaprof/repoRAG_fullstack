@@ -145,6 +145,6 @@ def chunk_documents(raw_docs: list[dict]) -> list[Document]:
             all_chunks.append(chunk)
 
     total_tokens = sum(c.metadata["token_estimate"] for c in all_chunks)
-    print(f"[chunker] {len(raw_docs)} files → {len(all_chunks)} chunks "
+    print(f"[chunker] {len(raw_docs)} files -> {len(all_chunks)} chunks "
           f"(~{total_tokens:,} tokens, {skipped_duplicates} duplicates removed)")
     return all_chunks
