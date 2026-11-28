@@ -2,7 +2,7 @@
 
 > Ask questions about any codebase in plain English. RepoRAG ingests a GitHub repo, builds a hybrid search index, and returns answers grounded in the actual source code — streamed token by token.
 
-**Stack:** FastAPI · React · ChromaDB · BM25 · LLaMA-3.3-70B (Groq) · Google OAuth
+**Stack:** FastAPI · React · ChromaDB · BM25 · GPT-OSS-120B (Groq) · Google OAuth
 
 ---
 
@@ -37,7 +37,7 @@ Hybrid Retrieval via Reciprocal Rank Fusion
       ↓
 Cross-encoder Reranker (ms-marco-MiniLM-L-6-v2) → top 5 chunks
       ↓
-LLaMA-3.3-70B via Groq → SSE streamed answer → React UI
+GPT-OSS-120B via Groq → SSE streamed answer → React UI
 ```
 
 ```mermaid
@@ -59,7 +59,7 @@ flowchart TB
   F --> F1[Hybrid Retrieval — BM25 + Vector via RRF]
   F1 --> F2[Cross-encoder Reranker — top 5 chunks]
   F2 --> F3[Prompt Builder + Context Trim]
-  F3 --> F4[Groq LLM — llama-3.3-70b-versatile]
+  F3 --> F4[Groq LLM — openai/gpt-oss-120b]
   F4 -->|SSE Tokens| A
 
   G --> G1[File Tree Cache]
@@ -109,7 +109,7 @@ Evaluated on 10 questions against the [`pranavjhaprof/Red-wine`](https://github.
 | Layer | Technologies |
 |---|---|
 | Backend | FastAPI, LangChain, ChromaDB, rank-bm25, HuggingFace sentence-transformers |
-| LLM | LLaMA-3.3-70B via Groq |
+| LLM | GPT-OSS-120B via Groq |
 | Frontend | React, Vite |
 | Auth | Google OAuth 2.0 + session cookies |
 | Evaluation | RAGAS |
