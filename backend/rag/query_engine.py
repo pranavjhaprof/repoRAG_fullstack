@@ -122,7 +122,7 @@ def _build_retriever(vectorstore: Chroma, question: str):
 
 def _build_llm(streaming=False, callbacks=None):
     return ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0,
         streaming=streaming,
         callbacks=callbacks or [],
